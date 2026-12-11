@@ -410,11 +410,6 @@ declare const enum LocationType {
 	TeamCreate = 6,
 }
 
-interface Player {
-	/** Yields and returns this player's friends in the current server. */
-	GetFriendsInServerAsync(this: Player): Array<Player>;
-}
-
 interface FriendOnlineInfoBase {
 	/** The UserId of the friend. */
 	VisitorId: number;
