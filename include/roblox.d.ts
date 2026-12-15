@@ -3456,3 +3456,39 @@ interface CreateMeshPartAsyncOptions {
 	/** The value of `FluidFidelity` in the resulting part. Defaults to `Enum.FluidFidelity.Automatic` if the option is absent or the `options` table is `nil`. */
 	FluidFidelity?: Enum.FluidFidelity;
 }
+
+// Backport PlayerPresence to older generated engine snapshots without regenerating unrelated APIs.
+interface Player {
+	/** [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/Player#Presence) */
+	readonly Presence: Enum.PlayerPresence;
+}
+
+declare namespace Enum {
+	/**
+	* [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PlayerPresence)
+	*/
+	export namespace PlayerPresence {
+		/**
+		* [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PlayerPresence#Loading)
+		*/
+		export interface Loading extends globalThis.EnumItem {
+			Name: "Loading";
+			Value: 0;
+			EnumType: typeof globalThis.Enum.PlayerPresence;
+		}
+		export const Loading: Loading;
+		/**
+		* [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PlayerPresence#Connected)
+		*/
+		export interface Connected extends globalThis.EnumItem {
+			Name: "Connected";
+			Value: 1;
+			EnumType: typeof globalThis.Enum.PlayerPresence;
+		}
+		export const Connected: Connected;
+		export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.PlayerPresence>;
+		export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.PlayerPresence | undefined;
+		export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.PlayerPresence | undefined;
+	}
+	export type PlayerPresence = PlayerPresence.Loading | PlayerPresence.Connected;
+}
